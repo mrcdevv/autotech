@@ -519,7 +519,7 @@ export function DeliveryNoteDetail({
           direction="row"
           alignItems="center"
           gap={1.5}
-          sx={{ pb: 1.5, mb: 2, borderBottom: 1, borderColor: "divider" }}
+          sx={{ pb: 1.5, mb: 2, borderBottom: 1, borderColor: "divider", flexWrap: "wrap" }}
         >
           {onBack && (
             <IconButton onClick={onBack} size="small" aria-label="Volver" sx={{ ml: -0.5 }}>
@@ -527,7 +527,7 @@ export function DeliveryNoteDetail({
             </IconButton>
           )}
           <Typography variant="h6" noWrap sx={{ fontSize: "1.25rem", fontWeight: 600 }}>
-            {displayId ? `Remito #${deliveryNote?.number ?? displayId}` : "Nueva remito"}
+            {displayId ? `Remito #${deliveryNote?.number ?? displayId}` : "Nuevo remito"}
           </Typography>
           {deliveryNote?.status && (
             <Chip
@@ -543,6 +543,7 @@ export function DeliveryNoteDetail({
                 startIcon={<DownloadIcon />}
                 onClick={handleDownload}
                 disabled={downloading}
+                sx={{ whiteSpace: "nowrap" }}
               >
                 {downloading ? "Generando..." : "Descargar remito"}
               </Button>
@@ -563,7 +564,7 @@ export function DeliveryNoteDetail({
         )}
 
         <Tabs value={activeTab} onChange={(_, v) => setActiveTab(v)} sx={{ mb: 3 }}>
-          <Tab label="Datos de la Remito" />
+          <Tab label="Datos del remito" />
           <Tab label="Pagos" disabled={isCreateMode || !hasPermission("read_payment")} />
         </Tabs>
       </Box>
@@ -644,7 +645,7 @@ export function DeliveryNoteDetail({
                     <TextField {...params} label="Cliente" size="small" />
                   )}
                   disabled={isReadonly || (fromRepairOrder && orderClient != null)}
-                  sx={{ minWidth: 300, flex: 1 }}
+                  sx={{ flex: "1 1 260px", minWidth: 0 }}
                   isOptionEqualToValue={(option, value) => option.id === value.id}
                 />
                 <Autocomplete
@@ -665,7 +666,7 @@ export function DeliveryNoteDetail({
                     <TextField {...params} label="Vehículo" size="small" />
                   )}
                   disabled={isReadonly || (fromRepairOrder && orderVehicle != null) || !selectedClient}
-                  sx={{ minWidth: 300, flex: 1 }}
+                  sx={{ flex: "1 1 260px", minWidth: 0 }}
                   isOptionEqualToValue={(option, value) => option.id === value.id}
                 />
               </Box>

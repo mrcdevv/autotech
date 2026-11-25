@@ -56,7 +56,7 @@ export function ServicesGrid({ services, onChange, readonly = false, showErrors 
     <Paper sx={{ p: 0, overflow: "hidden" }}>
       <Box
         sx={{
-          px: 3,
+          px: { xs: 2, sm: 3 },
           py: 2,
           display: "flex",
           alignItems: "center",
@@ -123,6 +123,8 @@ export function ServicesGrid({ services, onChange, readonly = false, showErrors 
                 key={index}
                 sx={{
                   display: "flex",
+                  flexWrap: { xs: "wrap", sm: "nowrap" },
+                  "&:not(:last-of-type)": { borderBottomStyle: "solid", borderBottomWidth: { xs: 1, sm: 0 }, borderBottomColor: "divider" },
                   gap: 2,
                   alignItems: "center",
                   py: 1,
@@ -163,9 +165,9 @@ export function ServicesGrid({ services, onChange, readonly = false, showErrors 
                     />
                   )}
                   disabled={readonly}
-                  sx={{ flex: 2 }}
+                  sx={{ flex: { xs: "1 1 100%", sm: 2 } }}
                 />
-                <Box sx={{ flex: 1, display: "flex" }}>
+                <Box sx={{ flex: 1, minWidth: 0, display: "flex" }}>
                   <MoneyInput
                     label="Precio"
                     value={svc.price}
@@ -191,7 +193,7 @@ export function ServicesGrid({ services, onChange, readonly = false, showErrors 
       {services.length > 0 && (
         <Box
           sx={{
-            px: 3,
+            px: { xs: 2, sm: 3 },
             py: 1.5,
             display: "flex",
             alignItems: "center",

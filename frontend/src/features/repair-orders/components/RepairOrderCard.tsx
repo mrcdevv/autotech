@@ -209,7 +209,13 @@ export function RepairOrderCard({ order, onUpdateStatus, onRefetch }: RepairOrde
           <Stack
             direction="row"
             spacing={1}
-            sx={{ pt: 1.25, borderTop: "1px solid", borderColor: "divider" }}
+            sx={{
+              pt: 1.25,
+              borderTop: "1px solid",
+              borderColor: "divider",
+              // Narrow phone columns: keep each label on one line.
+              "& .MuiButton-root": { whiteSpace: "nowrap", px: 1 },
+            }}
           >
             <Button
               fullWidth

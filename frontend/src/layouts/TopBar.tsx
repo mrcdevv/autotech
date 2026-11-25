@@ -1,6 +1,8 @@
 import { useLocation } from "react-router";
-import { AppBar, Toolbar, IconButton, Typography, useTheme, useMediaQuery } from "@mui/material";
+import { AppBar, Toolbar, IconButton, Typography } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
+
+import { useDrawerNavigation } from "@/hooks/useDrawerNavigation";
 
 export const TOPBAR_HEIGHT = 54;
 
@@ -10,7 +12,7 @@ const TITLES: { path: string; title: string }[] = [
   { path: "/calendario", title: "Calendario" },
   { path: "/presupuestos/nuevo", title: "Nuevo presupuesto" },
   { path: "/presupuestos", title: "Presupuestos" },
-  { path: "/remitos/nuevo", title: "Nueva remito" },
+  { path: "/remitos/nuevo", title: "Nuevo remito" },
   { path: "/remitos", title: "Remitos" },
   { path: "/servicios", title: "Servicios" },
   { path: "/productos", title: "Productos" },
@@ -19,6 +21,8 @@ const TITLES: { path: string; title: string }[] = [
   { path: "/vehiculos", title: "Vehículos" },
   { path: "/empleados", title: "Empleados" },
   { path: "/reportes", title: "Reportes" },
+  // Only matches the home page itself: no other path starts with "//".
+  { path: "/", title: "Inicio" },
   { path: "/configuracion", title: "Configuración" },
 ];
 
@@ -27,8 +31,7 @@ interface TopBarProps {
 }
 
 export default function TopBar({ onMenuToggle }: TopBarProps) {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useDrawerNavigation();
   const location = useLocation();
 
   const title = TITLES.find(

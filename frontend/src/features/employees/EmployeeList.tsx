@@ -104,6 +104,7 @@ export function EmployeeList({
 
   return (
     <AppDataGrid
+      showColumnsFrom={{ dni: "md", email: "lg", status: "sm" }}
       rows={data?.content ?? []}
       columns={columns}
       rowCount={data?.totalElements ?? 0}

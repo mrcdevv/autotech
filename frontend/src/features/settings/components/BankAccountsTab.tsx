@@ -72,7 +72,15 @@ export function BankAccountsTab() {
 
   return (
     <Box>
-      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="center"
+        flexWrap="wrap"
+        useFlexGap
+        gap={1}
+        sx={{ mb: 2 }}
+      >
         <Typography variant="h6">Cuentas bancarias</Typography>
         <Button variant="contained" startIcon={<AddIcon />} onClick={openCreateDialog}>
           Nueva cuenta bancaria
@@ -83,20 +91,10 @@ export function BankAccountsTab() {
 
       <List>
         {bankAccounts.map((account) => (
-          <ListItem
-            key={account.id}
-            secondaryAction={
-              <>
-                <IconButton onClick={() => openEditDialog(account)}>
-                  <EditIcon />
-                </IconButton>
-                <IconButton onClick={() => handleDelete(account.id)} color="error">
-                  <DeleteIcon />
-                </IconButton>
-              </>
-            }
-          >
-            <ListItemAvatar>
+          // Actions sit in the row's flow rather than in `secondaryAction`, whose absolute
+          // positioning reserves room for one button only and overlapped the text on phones.
+          <ListItem key={account.id} sx={{ gap: 1, px: { xs: 0, sm: 2 } }}>
+            <ListItemAvatar sx={{ minWidth: { xs: 48, sm: 56 } }}>
               {getBankLogo(account.bankName) ? (
                 <Avatar src={getBankLogo(account.bankName)} variant="rounded" />
               ) : (
@@ -106,7 +104,17 @@ export function BankAccountsTab() {
             <ListItemText
               primary={account.alias}
               secondary={`${account.bankName}${account.cbuCvu ? ` — ${account.cbuCvu}` : ""}`}
+              // CBU/CVU numbers are one long word: let them break instead of overflowing.
+              sx={{ minWidth: 0, overflowWrap: "anywhere" }}
             />
+            <Box sx={{ display: "flex", flexShrink: 0 }}>
+              <IconButton aria-label="Editar cuenta" onClick={() => openEditDialog(account)}>
+                <EditIcon />
+              </IconButton>
+              <IconButton aria-label="Eliminar cuenta" onClick={() => handleDelete(account.id)} color="error">
+                <DeleteIcon />
+              </IconButton>
+            </Box>
           </ListItem>
         ))}
       </List>

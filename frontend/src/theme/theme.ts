@@ -340,6 +340,13 @@ const theme = createTheme(
           root: { minHeight: 40 },
           indicator: { height: 2, backgroundColor: brand.accent },
         },
+        // On phones a tab row can be wider than the screen: let it scroll (with arrows)
+        // instead of clipping the last tabs out of reach.
+        defaultProps: {
+          variant: "scrollable",
+          scrollButtons: "auto",
+          allowScrollButtonsMobile: true,
+        },
       },
       MuiAlert: {
         styleOverrides: {

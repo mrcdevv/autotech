@@ -33,18 +33,30 @@ export function WorkQueue({ items, onViewOrders }: WorkQueueProps) {
             >
               {item.ot}
             </MonoText>
-            <RowText
-              primary={
-                <>
-                  {item.client}{" "}
-                  <Box component="span" sx={{ color: "text.secondary", fontWeight: 400 }}>
-                    · {item.vehicle}
-                  </Box>
-                </>
-              }
-              secondary={item.task}
-            />
-            <StatusDot label={item.status} color={item.color} />
+            {/* Phones move the status under the text, so client and vehicle get the full width. */}
+            <Box
+              sx={{
+                flex: 1,
+                minWidth: 0,
+                display: "flex",
+                flexDirection: { xs: "column", sm: "row" },
+                alignItems: { xs: "stretch", sm: "center" },
+                gap: { xs: "4px", sm: 2 },
+              }}
+            >
+              <RowText
+                primary={
+                  <>
+                    {item.client}{" "}
+                    <Box component="span" sx={{ color: "text.secondary", fontWeight: 400 }}>
+                      · {item.vehicle}
+                    </Box>
+                  </>
+                }
+                secondary={item.task}
+              />
+              <StatusDot label={item.status} color={item.color} sx={{ alignSelf: { xs: "flex-start", sm: "center" } }} />
+            </Box>
           </PanelRow>
         ))
       )}

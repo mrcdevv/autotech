@@ -81,6 +81,7 @@ export function RepairOrderHistory({
 
   return (
     <AppDataGrid<RepairOrderResponse>
+      showColumnsFrom={{ vehicleModel: "md", updatedAt: "sm" }}
       rows={rows}
       columns={columns}
       loading={loading}

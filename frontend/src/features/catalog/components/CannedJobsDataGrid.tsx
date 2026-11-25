@@ -66,6 +66,7 @@ export function CannedJobsDataGrid({
 
   return (
     <AppDataGrid
+      showColumnsFrom={{ description: "sm" }}
       rows={rows}
       columns={columns}
       loading={loading}

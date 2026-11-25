@@ -71,12 +71,19 @@ export function WorkshopCarousel({ items, onOpen }: WorkshopCarouselProps) {
           <Typography variant="overline" sx={{ color: "text.muted" }}>
             Taller
           </Typography>
-          <MonoText sx={{ fontSize: "0.6875rem", color: "text.secondary" }}>
+          {/* Phones drop the count: the "1 / 8" pager next to the arrows already says it. */}
+          <MonoText
+            sx={{
+              display: { xs: "none", sm: "inline" },
+              fontSize: "0.6875rem",
+              color: "text.secondary",
+            }}
+          >
             {count} {count === 1 ? "vehículo" : "vehículos"} en taller
           </MonoText>
         </Box>
-        <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <MonoText sx={{ fontSize: "0.6875rem", color: "text.secondary" }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
+          <MonoText sx={{ fontSize: "0.6875rem", color: "text.secondary", whiteSpace: "nowrap" }}>
             {count === 0 ? "0 / 0" : `${index + 1} / ${count}`}
           </MonoText>
           <IconButton
@@ -167,12 +174,16 @@ export function WorkshopCarousel({ items, onOpen }: WorkshopCarouselProps) {
             </Box>
             <Typography
               sx={{
-                fontSize: "1.375rem",
+                fontSize: { xs: "1.25rem", sm: "1.375rem" },
                 fontWeight: 650,
                 letterSpacing: "-0.01em",
-                whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
+                // Phones show up to two lines, since vehicle names rarely fit one.
+                whiteSpace: { xs: "normal", sm: "nowrap" },
+                display: { xs: "-webkit-box", sm: "block" },
+                WebkitLineClamp: { xs: 2 },
+                WebkitBoxOrient: "vertical",
               }}
             >
               {item.vehicle}

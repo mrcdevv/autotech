@@ -144,7 +144,7 @@ export function CreateRepairOrderForm({ onSuccess }: CreateRepairOrderFormProps)
           <Button
             variant="outlined"
             onClick={() => setClientModalOpen(true)}
-            sx={{ minWidth: 120, height: 56 }}
+            sx={{ minWidth: { xs: 0, sm: 120 }, height: 56, flexShrink: 0 }}
           >
             Nuevo
           </Button>
@@ -237,7 +237,7 @@ export function CreateRepairOrderForm({ onSuccess }: CreateRepairOrderFormProps)
             variant="outlined"
             disabled={!selectedClientId}
             onClick={() => setVehicleModalOpen(true)}
-            sx={{ minWidth: 120, height: 56 }}
+            sx={{ minWidth: { xs: 0, sm: 120 }, height: 56, flexShrink: 0 }}
           >
             Nuevo
           </Button>

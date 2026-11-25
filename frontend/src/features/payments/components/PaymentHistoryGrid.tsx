@@ -107,7 +107,7 @@ export function PaymentHistoryGrid({
           Historial de pagos
         </Typography>
         <Typography color="text.secondary">
-          No se registraron pagos para esta remito.
+          No se registraron pagos para este remito.
         </Typography>
       </Box>
     );
@@ -119,6 +119,7 @@ export function PaymentHistoryGrid({
         Historial de pagos
       </Typography>
       <AppDataGrid
+        showColumnsFrom={{ registeredByEmployeeFullName: "md", paymentType: "sm" }}
         rows={payments}
         columns={columns}
         loading={loading}
@@ -126,7 +127,7 @@ export function PaymentHistoryGrid({
         pageSizeOptions={[5, 10, 20]}
         minHeight={320}
         desktopHeight="360px"
-        emptyMessage="No se registraron pagos para esta remito."
+        emptyMessage="No se registraron pagos para este remito."
         initialState={{
           pagination: { paginationModel: { pageSize: 10 } },
         }}

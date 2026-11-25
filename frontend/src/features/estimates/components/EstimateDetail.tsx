@@ -785,7 +785,7 @@ export function EstimateDetail({ estimateId, repairOrderId, repairOrderStatus, r
                 />
               )}
               disabled={isReadonly || fromRepairOrder}
-              sx={{ minWidth: 300, flex: 1 }}
+              sx={{ flex: "1 1 260px", minWidth: 0 }}
               isOptionEqualToValue={(option, value) => option.id === value.id}
             />
             <Autocomplete
@@ -806,7 +806,7 @@ export function EstimateDetail({ estimateId, repairOrderId, repairOrderStatus, r
                 <TextField {...params} label="Vehículo" size="small" />
               )}
               disabled={isReadonly || fromRepairOrder || !selectedClient}
-              sx={{ minWidth: 300, flex: 1 }}
+              sx={{ flex: "1 1 260px", minWidth: 0 }}
               isOptionEqualToValue={(option, value) => option.id === value.id}
             />
           </Box>

@@ -15,7 +15,7 @@ export default function DeliveryNoteDetailPage() {
     : undefined;
 
   return (
-    <PageShell title={isNew ? "Nueva remito" : `Remito #${id}`}>
+    <PageShell title={isNew ? "Nuevo remito" : `Remito #${id}`}>
       <DeliveryNoteDetail
         deliveryNoteId={deliveryNoteId}
         estimateId={estimateId}

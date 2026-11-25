@@ -151,8 +151,13 @@ export function GeneralInfoTab({ order, loading, onRefetch }: GeneralInfoTabProp
             size="small"
             startIcon={<EditOutlinedIcon />}
             onClick={() => setEditDialogOpen(true)}
+            sx={{ whiteSpace: "nowrap" }}
           >
-            Editar orden de trabajo
+            {/* Phones show just "Editar": the panel header is too narrow for the full label. */}
+            Editar
+            <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+              &nbsp;orden de trabajo
+            </Box>
           </Button>
         }
       >

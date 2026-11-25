@@ -100,23 +100,21 @@ export function TagsManager() {
 
       <List>
         {tags.map((tag) => (
-          <ListItem
-            key={tag.id}
-            secondaryAction={
-              <>
-                <IconButton onClick={() => openEditDialog(tag)}>
-                  <EditIcon />
-                </IconButton>
-                <IconButton onClick={() => handleDelete(tag.id)} color="error">
-                  <DeleteIcon />
-                </IconButton>
-              </>
-            }
-          >
-            <ListItemIcon>
+          // Actions sit in the row's flow rather than in `secondaryAction`, whose absolute
+          // positioning reserves room for one button only and overlapped long names.
+          <ListItem key={tag.id} sx={{ gap: 1, px: { xs: 0, sm: 2 } }}>
+            <ListItemIcon sx={{ minWidth: 36 }}>
               <Box sx={{ width: 20, height: 20, borderRadius: "50%", bgcolor: tag.color ?? "grey.400" }} />
             </ListItemIcon>
-            <ListItemText primary={tag.name} />
+            <ListItemText primary={tag.name} sx={{ minWidth: 0 }} />
+            <Box sx={{ display: "flex", flexShrink: 0 }}>
+              <IconButton aria-label="Editar etiqueta" onClick={() => openEditDialog(tag)}>
+                <EditIcon />
+              </IconButton>
+              <IconButton aria-label="Eliminar etiqueta" onClick={() => handleDelete(tag.id)} color="error">
+                <DeleteIcon />
+              </IconButton>
+            </Box>
           </ListItem>
         ))}
       </List>

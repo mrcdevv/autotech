@@ -6,10 +6,12 @@ import { Box } from "@mui/material";
 import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
 import { ForbiddenNotifier } from "@/components/ForbiddenNotifier";
+import { useDrawerNavigation } from "@/hooks/useDrawerNavigation";
 import { shadow } from "@/theme/tokens";
 
 export default function MainLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const usesDrawer = useDrawerNavigation();
 
   return (
     <Box
@@ -35,7 +37,8 @@ export default function MainLayout() {
           display: "flex",
           flexDirection: "column",
           minWidth: 0,
-          m: { xs: "8px", md: "12px 12px 12px 2px" },
+          // With the rail visible the sheet hugs it on the left; with the drawer it floats evenly.
+          m: usesDrawer ? { xs: "8px", md: "12px" } : "12px 12px 12px 2px",
           bgcolor: "background.default",
           border: "1px solid",
           borderColor: "divider",

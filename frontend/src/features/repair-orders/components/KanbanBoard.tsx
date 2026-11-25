@@ -28,6 +28,8 @@ export function KanbanBoard({ orders, loading, onUpdateStatus, onRefetch }: Kanb
         overflowX: "auto",
         alignItems: "flex-start",
         pb: 1,
+        // On phones each swipe lands on one column, with the next one peeking in.
+        scrollSnapType: { xs: "x mandatory", md: "none" },
       }}
     >
       {groupedOrders.map((col) => (

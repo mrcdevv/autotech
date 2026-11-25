@@ -185,6 +185,7 @@ export default function ClientList() {
             )}
 
             <AppDataGrid
+              showColumnsFrom={{ dni: "md", email: "lg", clientType: "sm" }}
                 rows={clients}
                 columns={columns}
                 rowCount={totalElements}
