@@ -213,6 +213,8 @@ export function CalendarEventBlock({
         transition: drag ? "none" : "all 0.15s ease-in-out",
         userSelect: "none",
         touchAction: canReschedule ? "none" : "auto",
+        // Lets the card adapt to the block's own width (narrow week columns on tablets).
+        containerType: "inline-size",
         "&:hover":
           groupSize > 1 && !drag
             ? { zIndex: 50, width: "calc(100% - 8px)", left: "4px" }

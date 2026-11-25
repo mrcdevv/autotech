@@ -26,6 +26,9 @@ function getEventColor(_appointment: AppointmentResponse): string {
   return "#2563eb"; // Tailwind blue-600
 }
 
+/** Below this block width the card switches to its compact layout. */
+const COMPACT_CARD_MAX_WIDTH = 140;
+
 function getDisplayTitle(appointment: AppointmentResponse): string {
   return appointment.title ?? `Cita #${appointment.id}`;
 }
@@ -164,6 +167,23 @@ export function AppointmentCard({
         transition: "filter 0.15s",
         "&:hover": { filter: "brightness(0.9)" },
         "&:hover .block-actions": { opacity: 1 },
+        // Narrow blocks (week view on tablets, overlapping appointments): tighter padding,
+        // a two-line title, and none of the extras (status badge, tag dots, hover menu)
+        // that otherwise spill out or leave the title only a few letters.
+        // Queries the CalendarEventBlock wrapper, which is the size container.
+        [`@container (max-width: ${COMPACT_CARD_MAX_WIDTH}px)`]: {
+          p: 0.75,
+          pl: 1.25,
+          "& .appt-title": {
+            fontSize: "0.78rem",
+            whiteSpace: "normal",
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+          },
+          "& .appt-status, & .appt-tags, & .block-actions": { display: "none" },
+          "& .appt-time, & .appt-secondary": { fontSize: "0.72rem" },
+        },
       }}
       onClick={() => onClick(appointment)}
     >
@@ -172,7 +192,7 @@ export function AppointmentCard({
           <Box sx={{ minWidth: 0, flex: 1 }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mb: 0.25 }}>
               {!showFullTags && appointment.tags.length > 0 && (
-                <Box sx={{ display: "flex", gap: 0.25, flexShrink: 0 }}>
+                <Box className="appt-tags" sx={{ display: "flex", gap: 0.25, flexShrink: 0 }}>
                   {appointment.tags.slice(0, 3).map((tag) => (
                     <Tooltip key={tag.id} title={tag.name} arrow placement="top">
                       <Box
@@ -189,6 +209,7 @@ export function AppointmentCard({
                 </Box>
               )}
               <Typography
+                className="appt-title"
                 color="inherit"
                 sx={{
                   fontSize: "0.95rem",
@@ -202,11 +223,14 @@ export function AppointmentCard({
                 {title}
               </Typography>
             </Box>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mb: 0.5, minWidth: 0 }}>
-              <Typography color="inherit" sx={{ fontSize: "0.85rem", lineHeight: 1.2, opacity: 0.9 }} noWrap>
+            {/* Wraps so a wide status badge drops under the time instead of overflowing. */}
+            <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 0.75, mb: 0.5, minWidth: 0 }}>
+              <Typography className="appt-time" color="inherit" sx={{ fontSize: "0.85rem", lineHeight: 1.2, opacity: 0.9 }} noWrap>
                 {timeLabel}
               </Typography>
-              <StatusBadge label={status.label} tone={status.tone} />
+              <Box component="span" className="appt-status" sx={{ display: "inline-flex" }}>
+                <StatusBadge label={status.label} tone={status.tone} />
+              </Box>
             </Box>
           </Box>
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, flexShrink: 0 }}>
@@ -246,7 +270,7 @@ export function AppointmentCard({
           </Box>
         </Box>
         {appointment.clientFullName && (
-          <Typography color="inherit" sx={{ fontSize: "0.85rem", opacity: 0.9, mt: 0.25 }} noWrap>
+          <Typography className="appt-secondary" color="inherit" sx={{ fontSize: "0.85rem", opacity: 0.9, mt: 0.25 }} noWrap>
             {appointment.clientFullName}
             {appointment.vehiclePlate && ` — ${appointment.vehiclePlate}`}
           </Typography>
@@ -255,12 +279,12 @@ export function AppointmentCard({
         {expanded && (
           <Box sx={{ mt: 0.5, minHeight: 0, overflow: "hidden" }}>
             {appointment.purpose && (
-              <Typography color="inherit" sx={{ fontSize: "0.8rem", opacity: 0.9 }} noWrap>
+              <Typography className="appt-secondary" color="inherit" sx={{ fontSize: "0.8rem", opacity: 0.9 }} noWrap>
                 {appointment.purpose}
               </Typography>
             )}
             {appointment.employees.length > 0 && (
-              <Typography color="inherit" sx={{ fontSize: "0.8rem", opacity: 0.9 }} noWrap>
+              <Typography className="appt-secondary" color="inherit" sx={{ fontSize: "0.8rem", opacity: 0.9 }} noWrap>
                 {appointment.employees.map((e) => `${e.firstName} ${e.lastName}`).join(", ")}
               </Typography>
             )}
