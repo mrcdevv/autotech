@@ -148,7 +148,8 @@ export function WorkshopCarousel({ items, onOpen }: WorkshopCarouselProps) {
               fontWeight: 700,
               lineHeight: 1,
               color: "transparent",
-              WebkitTextStroke: "1px #E4E1D8",
+              // Outline follows the theme divider so it stays faint in both modes.
+              WebkitTextStroke: (theme) => `1px ${theme.palette.divider}`,
               userSelect: "none",
               pointerEvents: "none",
             }}

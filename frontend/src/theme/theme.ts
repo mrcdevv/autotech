@@ -5,7 +5,9 @@ import { esES as datePickersEsES } from "@mui/x-date-pickers/locales";
 
 import type {} from "@mui/x-data-grid/themeAugmentation";
 
-import { border, brand, dot, font, grey, radius, shadow, shell, status, surface, text } from "./tokens";
+import { brand, darkTokens, dot, font, lightTokens, radius } from "./tokens";
+
+import type { ColorMode } from "./tokens";
 
 declare module "@mui/material/styles" {
   interface Palette {
@@ -78,9 +80,17 @@ declare module "@mui/material/styles" {
   }
 }
 
-const theme = createTheme(
+/** Builds the app theme for one color mode. Only the token set differs between modes. */
+export function createAppTheme(mode: ColorMode) {
+  const tokens = mode === "dark" ? darkTokens : lightTokens;
+  const { shell, surface, border, text, status, grey, shadow } = tokens;
+  /** Translucent overlay of the mode's base color: dark ink on light, white on dark. */
+  const overlay = (alpha: number) => `rgba(${tokens.overlayRgb}, ${alpha})`;
+
+  return createTheme(
   {
     palette: {
+      mode,
       primary: {
         main: brand.accent,
         light: "#FF9647",
@@ -128,7 +138,7 @@ const theme = createTheme(
       },
       divider: border.base,
       action: {
-        hover: "rgba(29, 31, 36, 0.03)",
+        hover: overlay(mode === "dark" ? 0.05 : 0.03),
         selected: "rgba(255, 122, 26, 0.08)",
         disabled: text.disabled,
         disabledBackground: border.divider,
@@ -177,6 +187,15 @@ const theme = createTheme(
             color: text.primary,
             WebkitFontSmoothing: "antialiased",
           },
+          // Theme switch: the new theme is revealed by a growing circle clip
+          // (see ThemeModeProvider), so the default cross-fade is turned off.
+          "::view-transition-old(root), ::view-transition-new(root)": {
+            animation: "none",
+            mixBlendMode: "normal",
+          },
+          // The old snapshot stays underneath while the new one expands over it.
+          "::view-transition-old(root)": { zIndex: 1 },
+          "::view-transition-new(root)": { zIndex: 2 },
           a: {
             color: text.primary,
             textDecoration: "underline",
@@ -233,7 +252,7 @@ const theme = createTheme(
           outlined: {
             borderColor: border.strong,
             color: text.primary,
-            "&:hover": { borderColor: grey[400], backgroundColor: "rgba(29, 31, 36, 0.03)" },
+            "&:hover": { borderColor: grey[400], backgroundColor: overlay(mode === "dark" ? 0.05 : 0.03) },
           },
           sizeSmall: { padding: "5px 12px", fontSize: "0.75rem" },
         },
@@ -359,7 +378,13 @@ const theme = createTheme(
       },
       MuiTooltip: {
         styleOverrides: {
-          tooltip: { fontSize: "0.75rem", borderRadius: radius.sm, backgroundColor: grey[800] },
+          // Light mode inverts to near-black; dark mode lifts the tooltip off the surface.
+          tooltip: {
+            fontSize: "0.75rem",
+            borderRadius: radius.sm,
+            backgroundColor: mode === "dark" ? grey[400] : grey[800],
+            color: mode === "dark" ? text.primary : surface.base,
+          },
         },
       },
       MuiDialog: {
@@ -374,7 +399,7 @@ const theme = createTheme(
       },
       MuiSkeleton: {
         styleOverrides: {
-          root: { backgroundColor: "rgba(29, 31, 36, 0.06)" },
+          root: { backgroundColor: overlay(0.06) },
         },
       },
       MuiDivider: {
@@ -470,6 +495,10 @@ const theme = createTheme(
   materialEsES,
   dataGridEsES,
   datePickersEsES
-);
+  );
+}
+
+/** Light theme, for code and tests that render outside the mode provider. */
+const theme = createAppTheme("light");
 
 export default theme;

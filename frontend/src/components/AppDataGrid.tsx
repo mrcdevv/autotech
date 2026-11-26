@@ -80,7 +80,7 @@ export function AppDataGrid<R extends GridValidRowModel>({
           key={i}
           variant="rectangular"
           height={28}
-          sx={{ my: "5px", borderRadius: "4px", bgcolor: "rgba(29, 31, 36, 0.05)" }}
+          sx={{ my: "5px", borderRadius: "4px", bgcolor: "action.hover" }}
         />
       ))}
     </Box>

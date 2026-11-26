@@ -68,7 +68,7 @@ export function Login() {
   };
 
   return (
-    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "#FFFFFF" }}>
+    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "background.paper" }}>
       <Box
         sx={{
           display: { xs: "none", md: "flex" },
@@ -79,7 +79,8 @@ export function Login() {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          borderRight: "1px solid #E4E7EA",
+          borderRight: "1px solid",
+          borderRightColor: "divider",
           overflow: "hidden",
         }}
       >
@@ -109,7 +110,7 @@ export function Login() {
           display: "flex",
           flexDirection: "column",
           minWidth: 0,
-          bgcolor: "#FFFFFF",
+          bgcolor: "background.paper",
         }}
       >
         <Box

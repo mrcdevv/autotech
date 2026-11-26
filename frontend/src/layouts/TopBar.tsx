@@ -1,7 +1,8 @@
 import { useLocation } from "react-router";
-import { AppBar, Toolbar, IconButton, Typography } from "@mui/material";
+import { AppBar, Box, Toolbar, IconButton, Typography } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 
+import { ThemeModeToggle } from "@/components/ThemeModeToggle";
 import { useDrawerNavigation } from "@/hooks/useDrawerNavigation";
 
 export const TOPBAR_HEIGHT = 54;
@@ -86,6 +87,10 @@ export default function TopBar({ onMenuToggle }: TopBarProps) {
             {title}
           </Typography>
         )}
+
+        <Box sx={{ ml: "auto" }}>
+          <ThemeModeToggle />
+        </Box>
       </Toolbar>
     </AppBar>
   );
