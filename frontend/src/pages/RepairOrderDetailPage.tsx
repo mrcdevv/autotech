@@ -88,15 +88,36 @@ export default function RepairOrderDetailPage() {
               <MonoText sx={{ fontSize: "0.8125rem", fontWeight: 700 }}>OT-{order.id}</MonoText>
             </Box>
 
-            <Box sx={{ flex: 1, minWidth: 0 }}>
-              <Stack direction="row" spacing={0.75} alignItems="center" sx={{ minWidth: 0 }}>
+            {/* Title and status share a wrapping row: on phones the status drops under
+                the title instead of squeezing it down to a couple of words. */}
+            <Box
+              sx={{
+                flex: 1,
+                minWidth: 0,
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                columnGap: 1.5,
+                rowGap: 0.5,
+              }}
+            >
+              <Stack
+                direction="row"
+                spacing={0.75}
+                alignItems="center"
+                sx={{ minWidth: 0, flex: "1 1 180px" }}
+              >
                 <Typography
                   variant="h5"
                   sx={{
                     fontWeight: 700,
-                    whiteSpace: "nowrap",
                     overflow: "hidden",
                     textOverflow: "ellipsis",
+                    // Phones show up to two lines, since one line only fits a few words.
+                    whiteSpace: { xs: "normal", sm: "nowrap" },
+                    display: { xs: "-webkit-box", sm: "block" },
+                    WebkitLineClamp: { xs: 2 },
+                    WebkitBoxOrient: "vertical",
                   }}
                 >
                   {order.title ?? `Orden de trabajo #${id}`}
@@ -110,9 +131,9 @@ export default function RepairOrderDetailPage() {
                   <EditIcon fontSize="small" />
                 </IconButton>
               </Stack>
-            </Box>
 
-            <StatusBadge tone={meta.tone} label={meta.label} sx={{ flexShrink: 0 }} />
+              <StatusBadge tone={meta.tone} label={meta.label} sx={{ flexShrink: 0 }} />
+            </Box>
           </Stack>
 
           <Panel title="Cliente y vehículo">

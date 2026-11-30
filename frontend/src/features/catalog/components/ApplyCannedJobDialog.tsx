@@ -23,6 +23,9 @@ import type { AppliedCannedJob } from "../utils/applyCannedJob";
 import { expandCannedJob } from "../utils/applyCannedJob";
 import { AppDialog } from "@/components/AppDialog";
 
+/** Hides a table column on phones, where the dialog has room for name and total only. */
+const phoneHidden = { xs: "none", sm: "table-cell" } as const;
+
 interface ApplyCannedJobDialogProps {
   open: boolean;
   onClose: () => void;
@@ -192,13 +195,13 @@ export function ApplyCannedJobDialog({ open, onClose, onApply }: ApplyCannedJobD
                 <TableHead>
                   <TableRow>
                     <TableCell sx={{ fontWeight: 600 }}>Producto</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }} align="right">
+                    <TableCell sx={{ fontWeight: 600, display: phoneHidden }} align="right">
                       Cantidad
                     </TableCell>
-                    <TableCell sx={{ fontWeight: 600 }} align="right">
+                    <TableCell sx={{ fontWeight: 600, display: phoneHidden }} align="right">
                       Precio unit.
                     </TableCell>
-                    <TableCell sx={{ fontWeight: 600 }} align="right">
+                    <TableCell sx={{ fontWeight: 600, whiteSpace: "nowrap" }} align="right">
                       Total
                     </TableCell>
                   </TableRow>
@@ -206,10 +209,26 @@ export function ApplyCannedJobDialog({ open, onClose, onApply }: ApplyCannedJobD
                 <TableBody>
                   {applied.products.map((p, i) => (
                     <TableRow key={i}>
-                      <TableCell>{p.productName}</TableCell>
-                      <TableCell align="right">{p.quantity}</TableCell>
-                      <TableCell align="right">{formatCurrency(p.unitPrice)}</TableCell>
-                      <TableCell align="right">{formatCurrency(p.quantity * p.unitPrice)}</TableCell>
+                      <TableCell>
+                        {p.productName}
+                        {/* Phones hide the quantity and unit price columns, so show them here. */}
+                        <Typography
+                          variant="caption"
+                          component="div"
+                          sx={{ display: { xs: "block", sm: "none" }, color: "text.secondary" }}
+                        >
+                          {p.quantity} × {formatCurrency(p.unitPrice)}
+                        </Typography>
+                      </TableCell>
+                      <TableCell align="right" sx={{ display: phoneHidden }}>
+                        {p.quantity}
+                      </TableCell>
+                      <TableCell align="right" sx={{ display: phoneHidden, whiteSpace: "nowrap" }}>
+                        {formatCurrency(p.unitPrice)}
+                      </TableCell>
+                      <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
+                        {formatCurrency(p.quantity * p.unitPrice)}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

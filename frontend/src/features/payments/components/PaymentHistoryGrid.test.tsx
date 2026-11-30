@@ -34,7 +34,7 @@ describe("PaymentHistoryGrid", () => {
     );
 
     expect(
-      screen.getByText("No se registraron pagos para esta remito."),
+      screen.getByText("No se registraron pagos para este remito."),
     ).toBeInTheDocument();
   });
 

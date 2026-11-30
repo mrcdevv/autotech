@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 
-import { Box, Typography, TextField, Button, IconButton, Autocomplete, Paper } from "@mui/material";
+import { Box, Typography, TextField, Button, IconButton, Autocomplete, Paper, useMediaQuery, useTheme } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Inventory2Icon from "@mui/icons-material/Inventory2";
@@ -40,6 +40,8 @@ export function ProductLinesGrid<T extends ProductLine>({
   readonly = false,
   showErrors = false,
 }: ProductLinesGridProps<T>) {
+  const theme = useTheme();
+  const isPhone = useMediaQuery(theme.breakpoints.down("sm"));
   const [catalogProducts, setCatalogProducts] = useState<ProductResponse[]>([]);
   // Stock info of every catalog product a line points to (search results + lines loaded from an existing document)
   const [knownProducts, setKnownProducts] = useState<Record<number, ProductResponse>>({});
@@ -122,7 +124,7 @@ export function ProductLinesGrid<T extends ProductLine>({
     <Paper sx={{ p: 0, overflow: "hidden" }}>
       <Box
         sx={{
-          px: 3,
+          px: { xs: 2, sm: 3 },
           py: 2,
           display: "flex",
           alignItems: "center",
@@ -148,7 +150,7 @@ export function ProductLinesGrid<T extends ProductLine>({
         )}
       </Box>
 
-      <Box sx={{ p: 2.5 }}>
+      <Box sx={{ p: { xs: 1.5, sm: 2.5 } }}>
         {products.length === 0 ? (
           <Box sx={{ py: 2.5, textAlign: "center" }}>
             <Inventory2Icon sx={{ fontSize: 32, color: "grey.300", mb: 1 }} />
@@ -198,11 +200,14 @@ export function ProductLinesGrid<T extends ProductLine>({
                   key={index}
                   sx={{
                     display: "flex",
-                    gap: 2,
+                    flexWrap: { xs: "wrap", sm: "nowrap" },
+                    gap: { xs: 1.5, sm: 2 },
                     alignItems: "flex-start",
-                    py: 1,
+                    py: { xs: 1.5, sm: 1 },
                     px: 1,
                     borderRadius: 1,
+                    // On phones each line wraps onto two rows, so separate lines visually.
+                    "&:not(:last-of-type)": { borderBottomStyle: "solid", borderBottomWidth: { xs: 1, sm: 0 }, borderBottomColor: "divider" },
                     transition: "background-color 0.15s",
                     "&:hover": { bgcolor: "grey.50" },
                   }}
@@ -273,7 +278,7 @@ export function ProductLinesGrid<T extends ProductLine>({
                       />
                     )}
                     disabled={readonly}
-                    sx={{ flex: 2 }}
+                    sx={{ flex: { xs: "1 1 100%", sm: 2 } }}
                   />
                   <TextField
                     type="number"
@@ -286,12 +291,12 @@ export function ProductLinesGrid<T extends ProductLine>({
                     onKeyDown={(e) => blockNonNumeric(e, false)}
                     disabled={readonly}
                     size="small"
-                    sx={{ flex: 1 }}
+                    sx={{ flex: { xs: "0 0 72px", sm: 1 } }}
                     slotProps={{ htmlInput: { min: 0, step: 1 } }}
                     error={showErrors && prod.quantity < 1}
                     helperText={showErrors && prod.quantity < 1 ? "Debe ser al menos 1" : undefined}
                   />
-                  <Box sx={{ flex: 1, display: "flex" }}>
+                  <Box sx={{ flex: 1, minWidth: 0, display: "flex" }}>
                     <MoneyInput
                       label="Precio unitario"
                       value={prod.unitPrice}
@@ -303,19 +308,32 @@ export function ProductLinesGrid<T extends ProductLine>({
                       helperText={showErrors && prod.unitPrice < 0 ? "No puede ser negativo" : undefined}
                     />
                   </Box>
-                  <TextField
-                    label="Total"
-                    value={formatCurrency((prod.quantity || 0) * (prod.unitPrice || 0))}
-                    size="small"
-                    sx={{ flex: 1 }}
-                    slotProps={{
-                      input: { readOnly: true },
-                    }}
-                  />
+                  {/* Phones have no room for a third field: the line total becomes a text row. */}
+                  {!isPhone && (
+                    <TextField
+                      label="Total"
+                      value={formatCurrency((prod.quantity || 0) * (prod.unitPrice || 0))}
+                      size="small"
+                      sx={{ flex: 1, minWidth: 0 }}
+                      slotProps={{
+                        input: { readOnly: true },
+                      }}
+                    />
+                  )}
                   {!readonly && (
                     <IconButton onClick={() => removeProduct(index)} color="error" size="small" aria-label="Quitar producto" sx={{ mt: 0.5, "&:hover": { bgcolor: "error.light", color: "white" } }}>
                       <DeleteIcon fontSize="small" />
                     </IconButton>
+                  )}
+                  {isPhone && (
+                    <Box sx={{ flex: "1 1 100%", display: "flex", justifyContent: "space-between", px: 0.5 }}>
+                      <Typography variant="body2" color="text.secondary">
+                        Total
+                      </Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 600, textAlign: "right" }}>
+                        {formatCurrency((prod.quantity || 0) * (prod.unitPrice || 0))}
+                      </Typography>
+                    </Box>
                   )}
                 </Box>
               );
@@ -327,7 +345,7 @@ export function ProductLinesGrid<T extends ProductLine>({
       {products.length > 0 && (
         <Box
           sx={{
-            px: 3,
+            px: { xs: 2, sm: 3 },
             py: 1.5,
             display: "flex",
             alignItems: "center",

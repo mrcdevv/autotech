@@ -136,6 +136,7 @@ export function DeliveryNoteList({
 
   return (
     <AppDataGrid
+      showColumnsFrom={{ createdAt: "sm", vehiclePlate: "sm", repairOrderId: "lg" }}
       rows={rows}
       columns={columns}
       loading={loading}

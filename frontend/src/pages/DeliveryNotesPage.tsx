@@ -148,7 +148,7 @@ export default function DeliveryNotesPage() {
       <AppConfirmDialog
         open={deleteDialogId != null}
         title="Eliminar remito"
-        message="¿Estás seguro de que querés eliminar esta remito? Esta acción no se puede deshacer."
+        message="¿Estás seguro de que querés eliminar este remito? Esta acción no se puede deshacer."
         confirmLabel="Eliminar"
         destructive
         onConfirm={handleDeleteConfirm}

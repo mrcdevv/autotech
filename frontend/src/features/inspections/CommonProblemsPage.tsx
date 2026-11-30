@@ -127,20 +127,18 @@ export default function CommonProblemsPage() {
 
       <List>
         {problems.map((problem) => (
-          <ListItem
-            key={problem.id}
-            secondaryAction={
-              <>
-                <IconButton onClick={() => openEditDialog(problem)} title="Editar" aria-label="Editar">
-                  <EditIcon />
-                </IconButton>
-                <IconButton onClick={() => handleDeleteClick(problem.id)} color="error" title="Eliminar" aria-label="Eliminar">
-                  <DeleteIcon />
-                </IconButton>
-              </>
-            }
-          >
-            <ListItemText primary={problem.description} />
+          // Actions sit in the row's flow rather than in `secondaryAction`, whose absolute
+          // positioning reserves room for one button only and overlapped long descriptions.
+          <ListItem key={problem.id} sx={{ gap: 1, px: { xs: 0, sm: 2 } }}>
+            <ListItemText primary={problem.description} sx={{ minWidth: 0 }} />
+            <Box sx={{ display: "flex", flexShrink: 0 }}>
+              <IconButton onClick={() => openEditDialog(problem)} title="Editar" aria-label="Editar">
+                <EditIcon />
+              </IconButton>
+              <IconButton onClick={() => handleDeleteClick(problem.id)} color="error" title="Eliminar" aria-label="Eliminar">
+                <DeleteIcon />
+              </IconButton>
+            </Box>
           </ListItem>
         ))}
       </List>

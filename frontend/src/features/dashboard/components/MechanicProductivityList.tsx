@@ -33,7 +33,16 @@ export function MechanicProductivityList({ mechanics }: MechanicProductivityList
           key={mechanic.employeeId}
           sx={{ display: "flex", alignItems: "center", gap: 1.5, py: 1, borderBottom: "1px solid", borderColor: "divider" }}
         >
-          <Avatar sx={{ width: 32, height: 32, fontSize: 13, bgcolor: "grey.800" }}>
+          <Avatar
+            sx={(theme) => ({
+              width: 32,
+              height: 32,
+              fontSize: 13,
+              // Dark ink circle in light mode; a raised neutral circle in dark mode.
+              bgcolor: theme.palette.mode === "dark" ? theme.palette.grey[300] : theme.palette.grey[800],
+              color: theme.palette.mode === "dark" ? theme.palette.text.primary : theme.palette.background.paper,
+            })}
+          >
             {initials(mechanic.employeeFullName)}
           </Avatar>
           <Typography variant="body2" sx={{ flex: 1, fontWeight: 500 }}>

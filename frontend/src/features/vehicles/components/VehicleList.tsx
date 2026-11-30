@@ -100,6 +100,7 @@ export function VehicleList({
 
   return (
     <AppDataGrid
+      showColumnsFrom={{ model: "sm", clientDni: "md", inRepair: "sm" }}
       rows={rows}
       columns={columns}
       loading={loading}

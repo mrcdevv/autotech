@@ -74,7 +74,12 @@ export function PaymentsTab({ deliveryNoteId, clientFullName }: PaymentsTabProps
     <Box>
       <PaymentSummary summary={summary} />
 
-      <Stack direction="row" spacing={2} sx={{ my: 2 }}>
+      {/* Phones stack the actions full width; three buttons side by side squeeze the labels. */}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={{ xs: 1, sm: 2 }}
+        sx={{ my: 2, "& .MuiButton-root": { whiteSpace: "nowrap" } }}
+      >
         <Button
           variant="contained"
           startIcon={<AttachMoneyIcon />}

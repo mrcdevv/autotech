@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+
 import { Box, Tabs, Tab } from "@mui/material";
 import { useSearchParams } from "react-router";
 
@@ -34,6 +36,31 @@ function tabIndexFromSearch(searchParams: URLSearchParams): number {
 export function RepairOrderDetailTabs({ order, loading, onRefetch }: RepairOrderDetailTabsProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab = tabIndexFromSearch(searchParams);
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  // On phones the tab row scrolls. MUI brings the selected tab into view when it mounts,
+  // but the page keeps reflowing while the order loads, which can leave a deep-linked
+  // tab (e.g. ?tab=remito) scrolled out of sight. Re-align it whenever the row resizes.
+  useEffect(() => {
+    const scroller = tabsRef.current?.querySelector<HTMLElement>(".MuiTabs-scroller");
+    if (!scroller) return;
+    const revealSelected = () => {
+      const selected = scroller.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+      if (!selected) return;
+      const tabStart = selected.offsetLeft;
+      const tabEnd = tabStart + selected.offsetWidth;
+      if (tabStart < scroller.scrollLeft) {
+        scroller.scrollLeft = tabStart;
+      } else if (tabEnd > scroller.scrollLeft + scroller.clientWidth) {
+        scroller.scrollLeft = tabEnd - scroller.clientWidth;
+      }
+    };
+    revealSelected();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(revealSelected);
+    observer.observe(scroller);
+    return () => observer.disconnect();
+  }, [activeTab]);
 
   const handleTabChange = (_: React.SyntheticEvent, newValue: number) => {
     const slug: string = TAB_SLUGS[newValue] ?? "general";
@@ -42,7 +69,7 @@ export function RepairOrderDetailTabs({ order, loading, onRefetch }: RepairOrder
 
   return (
     <Box>
-      <Tabs value={activeTab} onChange={handleTabChange}>
+      <Tabs ref={tabsRef} value={activeTab} onChange={handleTabChange}>
         {TAB_LABELS.map((label, index) => (
           <Tab key={index} label={label} />
         ))}

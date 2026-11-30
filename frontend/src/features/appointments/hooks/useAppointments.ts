@@ -12,11 +12,21 @@ import type {
   CalendarViewMode,
 } from "@/types/appointment";
 
+// Seven day columns do not fit on a phone, so phones open on the day view.
+// Matches MUI's default `sm` breakpoint (600px).
+function getInitialViewMode(): CalendarViewMode {
+  const isPhone =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(max-width: 599.95px)").matches;
+  return isPhone ? "day" : "week";
+}
+
 export function useAppointments() {
   const [appointments, setAppointments] = useState<AppointmentResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [viewMode, setViewMode] = useState<CalendarViewMode>("week");
+  const [viewMode, setViewMode] = useState<CalendarViewMode>(getInitialViewMode);
   const [currentDate, setCurrentDate] = useState(new Date());
   const [employeeFilter, setEmployeeFilter] = useState<number | null>(null);
 

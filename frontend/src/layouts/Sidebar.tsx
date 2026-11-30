@@ -12,8 +12,6 @@ import {
   Menu,
   MenuItem,
   Divider,
-  useMediaQuery,
-  useTheme,
 } from "@mui/material";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import LogoutIcon from "@mui/icons-material/Logout";
@@ -33,6 +31,7 @@ import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 
 import { useAuth } from "@/features/auth/context/AuthContext";
+import { useDrawerNavigation } from "@/hooks/useDrawerNavigation";
 import { SETTINGS_PERMISSIONS } from "@/features/auth/permissions";
 import type { PermissionCode } from "@/features/auth/permissions";
 import { initials } from "@/utils/initials";
@@ -156,8 +155,7 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ open, onClose }: SidebarProps) {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useDrawerNavigation();
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout, hasAnyPermission } = useAuth();

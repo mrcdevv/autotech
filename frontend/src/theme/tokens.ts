@@ -101,3 +101,100 @@ export const font = {
   sans: "'Inter', system-ui, sans-serif",
   mono: "'JetBrains Mono', ui-monospace, monospace",
 } as const;
+
+// ---------------------------------------------------------------------------
+// Color modes
+//
+// The named exports above are the light palette. Everything that changes between
+// light and dark lives in a ModeTokens set; mode-independent tokens (brand, dot,
+// radius, font) are shared. Status dots are mid-tone and read on both backgrounds.
+// ---------------------------------------------------------------------------
+
+export type ColorMode = "light" | "dark";
+
+type Shades<T> = { [K in keyof T]: T[K] extends string ? string : Shades<T[K]> };
+
+export interface ModeTokens {
+  shell: Shades<typeof shell>;
+  surface: Shades<typeof surface>;
+  border: Shades<typeof border>;
+  text: Shades<typeof text>;
+  status: Shades<typeof status>;
+  grey: Shades<typeof grey>;
+  shadow: Shades<typeof shadow>;
+  /** Base color of translucent overlays (hover, skeletons), as "r, g, b". */
+  overlayRgb: string;
+}
+
+export const lightTokens: ModeTokens = {
+  shell,
+  surface,
+  border,
+  text,
+  status,
+  grey,
+  shadow,
+  overlayRgb: "29, 31, 36",
+};
+
+export const darkTokens: ModeTokens = {
+  // The sidebar is already dark; in dark mode it sinks a step further so the
+  // content sheet still reads as a separate surface.
+  shell: {
+    ...shell,
+    bg: "#0B0C0E",
+    hover: "#121316",
+    activeBg: "#17181C",
+    divider: "#1E2025",
+  },
+  surface: {
+    canvas: "#121316",
+    base: "#1A1B1F",
+    raised: "#202227",
+    sunken: "#16171A",
+  },
+  border: {
+    base: "#2C2F36",
+    strong: "#363A42",
+    dashed: "#41454E",
+    divider: "#25272D",
+  },
+  text: {
+    primary: "#ECEDEF",
+    secondary: "#9AA0AA",
+    muted: "#B8BDC6",
+    faint: "#6B707A",
+    disabled: "#6E737C",
+    placeholder: "#6B707A",
+  },
+  status: {
+    warn: { bg: "#3A2E14", fg: "#E8C26A" },
+    parts: { bg: "#3D2816", fg: "#F0A868" },
+    ok: { bg: "#173826", fg: "#6FCF97" },
+    done: { bg: "#123532", fg: "#5ED3C2" },
+    bad: { bg: "#401E18", fg: "#F08A74" },
+    info: { bg: "#1A2A45", fg: "#8AB4F8" },
+    testing: { bg: "#2A2244", fg: "#B9A4F2" },
+    neutral: { bg: "#2A2C31", fg: "#B8BDC6" },
+  },
+  // Inverted scale: low numbers stay "close to the background", high numbers
+  // stay "close to the text", so `grey.50` / `grey.900` keep their meaning.
+  grey: {
+    50: "#202227",
+    100: "#1A1B1F",
+    200: "#25272D",
+    300: "#2C2F36",
+    400: "#41454E",
+    500: "#6B707A",
+    600: "#9AA0AA",
+    700: "#B8BDC6",
+    800: "#D5D8DE",
+    900: "#ECEDEF",
+  },
+  shadow: {
+    sheet: "0 10px 34px rgba(0, 0, 0, 0.6)",
+    raised: "0 3px 12px rgba(0, 0, 0, 0.45)",
+    none: "none",
+  },
+  overlayRgb: "255, 255, 255",
+};

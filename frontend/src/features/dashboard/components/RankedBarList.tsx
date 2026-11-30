@@ -40,7 +40,7 @@ export function RankedBarList({ data, colors }: RankedBarListProps) {
             sx={{
               height: 8,
               borderRadius: 4,
-              bgcolor: "#EFEDE6",
+              bgcolor: "grey.200",
               overflow: "hidden",
             }}
           >

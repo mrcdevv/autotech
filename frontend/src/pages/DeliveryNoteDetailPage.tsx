@@ -1,12 +1,13 @@
-import { useParams, useNavigate, useSearchParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 
 import { PageShell } from "@/components/PageShell";
 import { DeliveryNoteDetail } from "@/features/delivery-notes/components/DeliveryNoteDetail";
+import { useGoBack } from "@/hooks/useGoBack";
 
 export default function DeliveryNoteDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
+  const goBack = useGoBack("/remitos");
 
   const isNew = id === "nuevo";
   const deliveryNoteId = isNew ? undefined : Number(id);
@@ -15,11 +16,11 @@ export default function DeliveryNoteDetailPage() {
     : undefined;
 
   return (
-    <PageShell title={isNew ? "Nueva remito" : `Remito #${id}`}>
+    <PageShell title={isNew ? "Nuevo remito" : `Remito #${id}`}>
       <DeliveryNoteDetail
         deliveryNoteId={deliveryNoteId}
         estimateId={estimateId}
-        onBack={() => navigate("/remitos")}
+        onBack={goBack}
       />
     </PageShell>
   );

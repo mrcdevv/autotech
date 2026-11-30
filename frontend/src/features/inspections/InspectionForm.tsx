@@ -258,8 +258,21 @@ export function InspectionForm({
                             border: "1px solid",
                             borderColor: "divider",
                             bgcolor: "background.paper",
+                            whiteSpace: "nowrap",
                             "&.Mui-selected": {
                               borderColor: "divider",
+                            },
+                          },
+                          // Four options do not fit a phone row: lay them out two by two.
+                          "@media (max-width: 599.95px)": {
+                            display: "grid",
+                            gridTemplateColumns: "1fr 1fr",
+                            gap: 1,
+                            "& .MuiToggleButtonGroup-grouped": {
+                              m: 0,
+                              borderRadius: 1,
+                              borderLeft: "1px solid",
+                              borderLeftColor: "divider",
                             },
                           },
                         }}

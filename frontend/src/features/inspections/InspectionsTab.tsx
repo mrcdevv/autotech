@@ -243,7 +243,12 @@ export function InspectionsTab({
             </Button>
           </EmptyState>
         ) : (
-          <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
+          // Phones stack the actions full width, as the payments tab does.
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={{ xs: 1, sm: 2 }}
+            sx={{ mb: 2, "& .MuiButton-root": { whiteSpace: "nowrap" } }}
+          >
             <Button
               variant="outlined"
               startIcon={<PrintIcon />}

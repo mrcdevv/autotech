@@ -32,12 +32,12 @@ export function ServicesDataGrid({
   onDeleteRow,
 }: ServicesDataGridProps) {
   const columns: GridColDef[] = [
-    { field: "name", headerName: "Nombre", flex: 1 },
+    { field: "name", headerName: "Nombre", flex: 1, minWidth: 120 },
     { field: "description", headerName: "Descripción", flex: 2 },
     moneyColumn({
       field: "price",
       headerName: "Precio",
-      overrides: { width: 150 },
+      overrides: { width: 130 },
     }),
     {
       field: "actions",
@@ -72,6 +72,7 @@ export function ServicesDataGrid({
 
   return (
     <AppDataGrid
+      showColumnsFrom={{ description: "sm" }}
       rows={rows}
       columns={columns}
       loading={loading}

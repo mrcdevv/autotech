@@ -23,7 +23,9 @@ export function KanbanColumn({ title, tone, orders, loading, onUpdateStatus, onR
     <Box
       sx={{
         flex: "1 1 0",
-        minWidth: 320,
+        // Phones: nearly full width so card buttons fit, with the next column peeking in.
+        minWidth: { xs: "calc(100% - 28px)", sm: 320 },
+        scrollSnapAlign: "start",
         display: "flex",
         flexDirection: "column",
         bgcolor: "grey.100",

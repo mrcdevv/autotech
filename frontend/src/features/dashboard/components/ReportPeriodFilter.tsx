@@ -1,4 +1,12 @@
-import { Stack, ToggleButton, ToggleButtonGroup } from "@mui/material";
+import {
+  MenuItem,
+  Stack,
+  TextField,
+  ToggleButton,
+  ToggleButtonGroup,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 
@@ -23,6 +31,9 @@ export function ReportPeriodFilter({
   onCustomFromChange,
   onCustomToChange,
 }: ReportPeriodFilterProps) {
+  const theme = useTheme();
+  const isPhone = useMediaQuery(theme.breakpoints.down("sm"));
+
   return (
     <Stack
       direction={{ xs: "column", sm: "row" }}
@@ -31,6 +42,23 @@ export function ReportPeriodFilter({
       useFlexGap
       flexWrap="wrap"
     >
+      {/* Five toggle buttons do not fit a phone row, so phones get a select instead. */}
+      {isPhone ? (
+      <TextField
+        select
+        size="small"
+        label="Período"
+        value={preset}
+        onChange={(e) => onPresetChange(e.target.value as ReportPeriodPreset)}
+        sx={{ bgcolor: "background.paper" }}
+      >
+        {REPORT_PERIOD_OPTIONS.map((option) => (
+          <MenuItem key={option.value} value={option.value}>
+            {option.label}
+          </MenuItem>
+        ))}
+      </TextField>
+      ) : (
       <ToggleButtonGroup
         exclusive
         size="small"
@@ -58,6 +86,7 @@ export function ReportPeriodFilter({
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
+      )}
 
       {preset === "custom" && (
         <Stack direction="row" spacing={1.5}>
@@ -66,14 +95,14 @@ export function ReportPeriodFilter({
             value={customFrom ? dayjs(customFrom) : null}
             maxDate={customTo ? dayjs(customTo) : undefined}
             onChange={(value) => value?.isValid() && onCustomFromChange(value.format("YYYY-MM-DD"))}
-            slotProps={{ textField: { size: "small", sx: { width: 160 } } }}
+            slotProps={{ textField: { size: "small", sx: { width: { xs: "100%", sm: 160 } } } }}
           />
           <DatePicker
             label="Hasta"
             value={customTo ? dayjs(customTo) : null}
             minDate={customFrom ? dayjs(customFrom) : undefined}
             onChange={(value) => value?.isValid() && onCustomToChange(value.format("YYYY-MM-DD"))}
-            slotProps={{ textField: { size: "small", sx: { width: 160 } } }}
+            slotProps={{ textField: { size: "small", sx: { width: { xs: "100%", sm: 160 } } } }}
           />
         </Stack>
       )}

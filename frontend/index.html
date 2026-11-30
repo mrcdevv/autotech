@@ -7,6 +7,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <title>Autotech</title>
+    <script>
+      // Paint the saved color mode before React loads, so dark mode does not flash white.
+      // Keep the key and colors in sync with ThemeModeProvider and theme/tokens.ts.
+      (function () {
+        var mode;
+        try {
+          mode = localStorage.getItem("autotech.colorMode");
+        } catch (e) {}
+        if (mode !== "light" && mode !== "dark") {
+          mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.style.colorScheme = mode;
+        document.documentElement.style.backgroundColor = mode === "dark" ? "#121316" : "#F4F2ED";
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

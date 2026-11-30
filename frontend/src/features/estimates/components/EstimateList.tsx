@@ -142,6 +142,7 @@ export function EstimateList({
 
   return (
     <AppDataGrid
+      showColumnsFrom={{ createdAt: "sm", vehiclePlate: "sm", vehicleModel: "md", repairOrderId: "lg" }}
       rows={rows}
       columns={columns}
       loading={loading}

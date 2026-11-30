@@ -141,6 +141,7 @@ export function ProductsDataGrid({
 
   return (
     <AppDataGrid
+      showColumnsFrom={{ description: "md", quantity: "lg", reservedQuantity: "lg", minStock: "md" }}
       rows={rows}
       columns={columns}
       loading={loading}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import {
   Alert,
+  Box,
   Button,
   CircularProgress,
   IconButton,
@@ -121,23 +122,22 @@ export function RolesSettings() {
       {!loading && !error && roles.length > 0 && (
         <List>
           {roles.map((role) => (
-            <ListItem
-              key={role.id}
-              secondaryAction={
-                <>
-                  <IconButton aria-label="Editar rol" onClick={() => openEditDialog(role)}>
-                    <EditIcon />
-                  </IconButton>
-                  <IconButton aria-label="Eliminar rol" color="error" onClick={() => setDeleteTarget(role)}>
-                    <DeleteIcon />
-                  </IconButton>
-                </>
-              }
-            >
+            // Actions sit in the row's flow rather than in `secondaryAction`, whose absolute
+            // positioning reserves room for one button only and overlapped the text on phones.
+            <ListItem key={role.id} sx={{ alignItems: "flex-start", gap: 1, px: { xs: 0, sm: 2 } }}>
               <ListItemText
                 primary={role.name}
                 secondary={`${role.description ?? "Sin descripción"} — ${role.permissions.length} permisos`}
+                sx={{ minWidth: 0 }}
               />
+              <Box sx={{ display: "flex", flexShrink: 0, mt: 0.5 }}>
+                <IconButton aria-label="Editar rol" onClick={() => openEditDialog(role)}>
+                  <EditIcon />
+                </IconButton>
+                <IconButton aria-label="Eliminar rol" color="error" onClick={() => setDeleteTarget(role)}>
+                  <DeleteIcon />
+                </IconButton>
+              </Box>
             </ListItem>
           ))}
         </List>
